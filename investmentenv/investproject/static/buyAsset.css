@@ -1,0 +1,234 @@
+
+.heading-des{
+    background-color: azure;
+    width: 100%;
+    min-height: 40%;
+    display: block;
+    /* align-content: center; */
+
+}
+.planss{
+    width:90%;
+    height: 50%;
+    background-color:  whitesmoke;
+    border-radius: 15px;
+    padding-left: 10px;
+    margin-left: 15px;
+    padding-bottom: 3px;
+    box-shadow: #1c2a3ad8  ;
+    /* box-shadow: #1c2a3ad8  3px; */
+   
+    color: rgba(0, 0, 0, 0.511);
+}
+
+.span-b{
+    position: absolute;
+    right: 5%;
+}
+.span-a{
+    font-style: italic;
+}
+
+
+.container{
+    height: 100vh;
+    min-width: 100%;
+    /* background-image: url(images/image1.jpeg); */
+    background-color:#003221af ;
+    color: black;
+   
+    
+}
+
+
+.investment-box{
+    min-width: 70%;
+    min-height: 35%;
+    background-color: azure;
+    
+    color: rgba(0, 0, 0, 0.741);
+    /* align-content: center; */
+    border-radius: 50px;
+    margin-top: 10px;
+    position: relative;
+    top: 1rem;
+    color: black;
+}
+
+.Buy{
+    position: absolute;
+    left: 40%;
+    top: 62%;
+    color:white;
+    background-color: green;
+    width: 20%;
+    border-radius: 13px;
+    border-style: none;
+    height: 2rem;
+
+
+}
+
+
+.Amount{
+    position: absolute; 
+     left: 31%;
+    top: 36%;
+    color:white;
+    background-color: #003221;
+    width: 38%;
+    height: 4rem;
+    border-radius: 13px;
+    border-style: none;
+    /* position: relative; */
+    /* padding-left: 10px; */
+    padding-top: 7px;
+}
+
+
+
+footer{
+    background-color:#003221;
+    min-width: 100%;
+    min-height: 7%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    color: aliceblue;
+}
+
+/* .inside-footers{
+    padding: 10px;
+    display: flex;
+    gap: 8%;
+   font-size: small;
+   font-weight: lighter;
+} */
+.inside-footers{
+  padding: 10px;
+  display: flex;
+  gap: 8%;
+ font-size: small;
+ font-weight: lighter;
+ justify-content: space-around;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+}
+
+
+.investment-plans{
+    background-color: azure;
+    min-width: 100%;
+    /* min-height: 40%; */
+
+}
+
+
+tr{
+    border: 2px solid black;
+    background-color: whitesmoke;
+    height: 1.7rem;
+    font-size: small;
+    align-self: auto;
+}
+td{
+    color: rgba(0, 0, 0, 0.511);
+    font-size: small;
+    /* border: 2px solid black; */
+    border-bottom: #003221 1px solid;
+}
+th{
+    color: rgba(0, 0, 0, 0.511);
+    font-size: small;
+    border: 2px solid black;
+}
+
+
+
+
+/* success message */
+.messages {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+  }
+  
+  .alert {
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.6s ease;
+  }
+  
+  /* Success */
+  .alert.success {
+    background: #1db954;
+  }
+  
+  /* Error */
+  .alert.error {
+    background: #e63946;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+
+
+  /* spiinner */
+
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 8px;
+    animation: spin 0.6s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+
+  @media only screen and (min-width:820px) {
+
+    .heading-des{
+      display: flex;
+    }
+    
+     .h22{
+      display: none;
+      
+    } 
+    
+  
+  }
+
+
+  .ppp{
+    font-style: italic;
+    padding: 20px;
+    font-size: large;
+  }
+
+

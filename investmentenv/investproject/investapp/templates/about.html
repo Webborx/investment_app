@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'investment.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <nav><a style="position: absolute; left: 15%;" href="{% url 'investpage' %}">Home</a>
+        <a style="position: absolute; left: 31%;" href="{% url 'About' %}">About</a>
+        <a style="position: absolute; right: 34%;" href="{% url 'register' %}">Sign Up</a>
+        <a style="position: absolute; right: 15%;" href="{% url 'login' %}">Login</a>
+    </nav>
+
+    
+    
+            
+    
+    </section>
+
+    <img style="box-shadow: hsla(0, 0%, 96%, 0.733); margin-left: 8%; width: 180px;" 
+    class="undefsession2" src="{% static 'images/centradeNAME.PNG' %}"/>
+   <h1 style="padding: 40px;">About</h1> 
+    <p style="padding: 40px;">  
+      Centrade  Limited is a capital market holding 
+      company active in six principal areas:<br>
+       investment banking,
+       securities trading, asset management, trustee services, consultancy, and technology.<br>
+The Company was originally founded in 2005 as Securities Transaction and Trust Company -Limited
+ (“SecTrust”)<br>
+  which grew to become a respected research, brokerage and asset management firm.<br>
+
+
+ Over the years,  we established a close relationship with London-based Afrinvest 
+ (UK) Limited,<br>
+  an investment banking firm regulated by the UK Financial Services Authority 
+ and following a business restructuring in 2014,<br>
+  SecTrust combined with the US based 
+ corporate finance business of Afrinvest (UK) Limited <br>
+  to create a stronger business entity with a more internationally
+  recognized corporate identity, renamed as Centrade (Europe) Limited
+
+
+<h1 style="padding: 40px;"> The Centrade Advantage</h1>
+<P style="padding: 40px;">We Combine Operational Excellence and Strategic Insights to
+Deliver Results That Matter.</P>
+
+
+
+
+    </p>
+       
+    
+    <!-- CTA -->
+    
+    <section class="cta">
+    
+    <h2>Start Investing Today</h2>
+    <p>Join thousands of smart investors and secure your future.</p>
+    
+    <button class="primary-btn">Sign Up Now</button>
+    <div>
+    <h1 style="color: rgba(202, 202, 55, 0.863); margin-top: 20px;">50k+</h1>
+    <P>Happy User</P>
+    <h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;">4.9</h1>
+    <P>Average Rating</P>
+    <h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;" >1M+</h1>
+    <P>TOOLS USED DAILY</P>
+    </div>
+    
+    </section>
+    
+    <footer>
+        <a href="{% url 'risk' %}"> <p>Risk</p></a>
+        <p>|</p>
+         <a href="{%url 'privacy'%}"><p>Privacy </p></a>
+         <p>|</p>
+        
+         
+         <p style="position: absolute;right:0;">©2026 - All Rights Reserved.</p>
+         
+         </footer>
+   
+    
+    
+    
+    
+</body>
+</html>
+
+
+

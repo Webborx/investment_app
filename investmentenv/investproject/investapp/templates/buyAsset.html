@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>new-investment</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'buyAsset.css' %}" />
+    <!-- <link rel="stylesheet" href=" {% static 'dashboard.css'  %}" /> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+
+  <body>
+    <div class="container">
+          <div class="heading-des"> <h2 class="h22" style="padding-left: 20px;">System Plans</h2>
+            <!-- success message -->
+            {% if messages %}
+                        <div class="messages">
+                        {% for message in messages %}
+                          <div class="alert {{ message.tags }}">
+                            {{ message }}
+                          </div>
+                        {% endfor %}
+                        </div>
+                        {% endif %}
+              <div class="planss"><h1 style="font-style: italic;font-weight: lighter; color: rgba(0, 128, 0, 0.794);">BASIC PLAN</h1>
+                <h1 style="font-size: 50px; ">$500</h1>
+                <div style="position: relative;"><class class="span-a">Minimum Possible Deposit</span> <span class="span-b">$500</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum Possible Deposit</span> <span class="span-b">$4,980</span> </div>
+                <div style="position: relative;"><class class="span-a">Minimum  Return</span> <span class="span-b">10%</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum  Return</span> <span class="span-b">25%</span> </div>
+                
+                <div style="position: relative;"><class class="span-a">Duration</span> <span class="span-b">5</span> </div>
+              </div>
+              <div class="planss"><h1 style="font-style: italic;font-weight: lighter;color: rgba(0, 128, 0, 0.794); ">BASIC PLAN</h1>
+                <h1 style="font-size: 50px; ">$5000</h1>
+                <div style="position: relative;"><class class="span-a">Minimum Possible Deposit</span> <span class="span-b">$5000</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum Possible Deposit</span> <span class="span-b">$50,000</span> </div>
+                <div style="position: relative;"><class class="span-a">Minimum  Return</span> <span class="span-b">15%</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum  Return</span> <span class="span-b">32%</span> </div>
+                
+                <div style="position: relative;"><class class="span-a">Duration</span> <span class="span-b">5</span> </div>
+              </div>
+              <div class="planss"><h1 style="font-style: italic;font-weight: lighter;color: rgba(0, 128, 0, 0.794); ">PREMIUM PLAN</h1>
+                <h1 style="font-size: 50px;  ">$50,000</h1>
+                <div style="position: relative;"><class class="span-a">Minimum Possible Deposit</span> <span class="span-b">$50,000</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum Possible Deposit</span> <span class="span-b">$4,980</span> </div>
+                <div style="position: relative;"><class class="span-a">Minimum  Return</span> <span class="span-b">18%</span> </div>
+                <div style="position: relative;"><class class="span-a">Miximum  Return</span> <span class="span-b">37%</span> </div>
+                
+                <div style="position: relative;"><class class="span-a">Duration</span> <span class="span-b">5</span> </div>
+              </div>
+              
+          </div>
+          <div class="investment-box">
+            <span class="ppp">
+              Users should kindly review the amount before investing,
+              all investment cannot be terminated until maturity date.
+            </span>
+
+                
+                      <form method="POST" action="{% url 'invest' plan.id %}">
+                        {% csrf_token %}
+                        <div class="Amount">
+
+                        <label name="amount" for="amount">Amount:</label>
+                        
+                        <input type="number" placeholder="0.00" name="amount"/>
+
+                      </div>
+                    
+                      
+                        <!-- <button type="submit" class="Buy">Invest</button>
+
+                         -->
+                         <!-- <button type="submit" id="investBtn"> -->
+                         <button type="submit" class="Buy">
+                          <span id="btnText">Invest</span>
+                          <span id="spinner" class="spinner" style="display: none;"></span>
+                      </button>
+
+                      </form>
+                
+        
+          </div>
+
+          <div class="investment-plans"> <h2>Your Investments Plans</h2>
+            
+            <div>
+                
+                <table style="width: 100%;">
+                      <tr>
+                         <th>PLAN</th>
+                         <th>AMOUNT</th>
+                         <th>STATUS</th>
+                         <th>PROFIT</th>
+                         <th>START DATE</th>
+                         <th>END DATE</th>
+                      </tr>
+                    {% for inv in investments %}
+                      <tr>
+                          <td>{{ inv.plan.name }}</td>
+                          <td>${{ inv.amount }}</td>
+                          <td>{{ inv.status }}</td>
+                          <td>{{ inv.profit }}</td>
+                          <td>{{ inv.start_date }}</td>
+                          <td>{{ inv.end_date }}</td>
+                      </tr>
+                  {% endfor %}
+              </table>
+              </div>
+
+        </div>
+
+
+        <footer>
+          <div class="inside-footers">
+            <div class="icon"><a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i><br>dashboard</a></div>
+            <div class="icon"><a href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i><br> deposit</a></div>
+            <div class="icon"><a href=""><i class="fa-solid fa-gift"></i><br>reward</a></div>
+            <div class="icon"><a href="{% url 'withdraw' %}"> <i class="fa-solid fa-arrow-up"></i><br>withdraw</a></div>
+            <div class="icon"><a href="{% url 'transaction' %}"><i class="fa-solid fa-list"></i><br>transactions</a></div>
+          </div>
+        </footer>
+      </div>
+
+    </div>
+
+
+    <script>
+      setTimeout(() => {
+  const alerts = document.querySelectorAll(".alert");
+  alerts.forEach(alert => {
+    alert.style.display = "none";
+  });
+}, 3000);
+
+
+
+
+// spinner
+const form = document.getElementById("investForm");
+const btn = document.getElementById("investBtn");
+const spinner = document.getElementById("spinner");
+const btnText = document.getElementById("btnText");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    // 🔥 SHOW SPINNER
+    btn.disabled = true;
+    spinner.style.display = "inline-block";
+    btnText.innerText = "Processing...";
+
+    fetch(window.location.href.replace("buyAsset", "invest"), {
+        method: "POST",
+        body: formData,
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.success) {
+
+            document.getElementById("balance").innerText = data.new_balance;
+
+            alert(data.message);
+
+            form.reset();
+
+        } else {
+            alert(data.error);
+        }
+
+    })
+    .catch(error => console.log(error))
+
+    .finally(() => {
+        // 🔥 HIDE SPINNER
+        btn.disabled = false;
+        spinner.style.display = "none";
+        btnText.innerText = "Invest";
+    });
+});
+    </script>
+   
+  </body>
+</html>

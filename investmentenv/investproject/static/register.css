@@ -1,0 +1,366 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    max-width: 100%;
+    }
+
+
+body{
+    background:#003221;
+    color:#333;
+    }   
+    
+    
+
+
+
+
+  /* ========== BASE STYLES ========== */
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+} */
+
+body {
+    font-family: Tahoma, sans-serif;
+    background-color: #003221;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    padding: 1rem;
+}
+
+/* ========== HEADER + NAV ========== */
+
+.clblue {
+    width: 100%;
+    height: 2rem;
+    background-color:white;
+    /* background-color:#003221; */
+    position: fixed;
+    top: 0;
+    z-index: 99;
+    color: #003221; 
+}
+
+.clblue2 {
+    background-color: #003221;
+    height: 4px;
+    margin-top: 0.7rem;
+    color:white; 
+}
+
+.firstnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    /* background-color: #fff; */
+     /* background-color:#E7F6F8 ;  */
+    padding: 1rem;
+    margin-top: 3rem;
+}
+
+.undefsession2 {
+    width: 7%;
+    height: 7%;
+}
+
+.fn1 h3, .fn2 h6 {
+    margin-left: 1rem;
+}
+
+.fn2 {
+    color: white;
+}
+
+/* Nav Links (Hidden on small screens) */
+.homes1, .homes2, .homes3, .homes4, .homes5 {
+    display: none;
+}
+
+/* Dropdown for Mobile */
+.dropdown {
+    position: relative;
+}
+
+.drpmenu {
+    background-color:#003221;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.drpcnt {
+    display: none;
+    position: absolute;
+    /* background-color: #012E6D; */
+    background:#003221;
+    width: 12rem;
+    top: 2.5rem;
+    left: 0;
+    z-index: 10;
+    flex-direction: column;
+    color:white; 
+}
+
+.dropdown:hover .drpcnt {
+    display: flex;
+}
+
+.drps {
+    background-color: #003221;
+    padding: 0.5rem;
+    border: none;
+    text-align: left;
+}
+
+.fanchor {
+    color: white;
+    text-decoration: none;
+}
+
+/* ========== FORM STYLES ========== */
+
+.Formcontainer,
+.formcontainer2 {
+    width: 100%;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color:#003221;
+    border-radius: 1rem;
+}
+
+.fillform,
+.fillform2 {
+    background-color:#003221;
+    padding: 1rem;
+    border-radius: 1rem;
+    color:white; 
+}
+
+.firstfieldset {
+    width: 100%;
+}
+
+.redesign {
+    font-size: 1rem;
+    display: block;
+    margin: 1rem 0 0.3rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #003221;
+    color:white; 
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ========== SECTION HEADINGS ========== */
+
+.correction, .correction2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* ========== FOURTH SECTION ========== */
+
+.fourthdiv {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    background-color:#003221;
+}
+
+.fourthdiv h1{
+    color: #012E6D;
+}
+
+/* ========== FOOTER ========== */
+
+.footer {
+    background-color: #003221;
+    color: white;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+.fhr {
+    background-color: #003221;
+    height: 4px;
+    margin-bottom: 1rem;
+}
+.lasthr{
+    background-color:#003221 ;
+}
+
+.undefsession1 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.undefsession1 img {
+    width: 3rem;
+    margin-right: 0.5rem;
+}
+
+.undefsession1 h2 {
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.llastdiv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.design {
+    margin: 0 0.25rem;
+}
+
+.hamburger {
+    font-size: 2rem;
+    color:white;
+    padding: 1rem;
+    cursor: pointer;
+    position: absolute;
+    top: 2rem;
+    right: 1.5rem;
+    z-index: 1001;
+    display: block;
+}
+
+/* === Side Drawer === */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 75%;
+    height: 100vh;
+    background-color: #003221;
+    display: flex;
+    flex-direction: column;
+    padding-top: 4rem;
+    transition: left 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.side-drawer a {
+    color:white; 
+    text-decoration: none;
+    padding: 1rem;
+    border-bottom: 1px solid #444;
+    font-size: 1.2rem;
+}
+
+.side-drawer a:hover {
+    background-color: #003221;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media screen and (min-width: 768px) {
+    .firstnav {
+        flex-wrap: nowrap;
+        gap: 1rem;
+    }
+
+    .homes1, .homes2, .homes3, .homes4, .homes5 {
+        display: inline-block;
+        /* background-color: #012E6D; */
+        color: white;
+        padding: 0.5rem 1rem;
+        margin: 0.25rem;
+        font-size: 1.2rem;
+    }
+
+    .dropdown {
+        display: none;
+    }
+
+    .Formcontainer,
+    .formcontainer2 {
+        max-width: 80%;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .llastdiv {
+        justify-content: flex-end;
+    }
+
+    .hamburger {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: none !important;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .firstnav {
+        font-size: 1.2rem;
+    }
+
+    .redesign {
+        font-size: 1.2rem;
+    }
+
+    .correction, .correction2 {
+        font-size: 1.5rem;
+    }
+}
+
+.firstD{
+   max-width: 85%;
+    
+}
+
+.div22{
+    width: 100%;
+    height: auto;
+}
+
+.div23{
+    width: 100%;
+    height: auto;
+}  

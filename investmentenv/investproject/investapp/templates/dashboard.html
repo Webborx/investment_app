@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% load static %}
+    <link rel="stylesheet" href=" {% static 'dashboard.css'  %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://s3.tradingview.com/tv.js"></script>
+
+    <title>dashboard</title>
+  </head>
+  <body>
+    <div class="container">
+      <div>  <img style="width: 6rem;" margin-buttom="1rem"class="undefsession" src="{% static 'images/tripple.png' %}"/> 
+        <h2 style="font-size: larger;font-style: italic;">DEMO Point</h2>
+            </div>
+      <div class="name_user">
+        <h2>Welcome, {{request.user.first_name}}</h2>
+        <p>{{request.user.state}} {{request.user.city}}</p>
+        <p>{{current_time|date}}</p>
+        
+
+        <!-- Hamburger Toggle Button -->
+        <div class="hamburger" id="hamburger">&#9776;</div>
+        <div class="side-drawer" id="sideDrawer">
+          <span class="close-btn" id="closeDrawer">&times;</span>
+
+          
+         
+          <!-- <a
+            href="{% url 'changeps' %}"
+            class="fanchor"
+            >Settings
+          </a> -->
+
+          <a
+            href="{% url 'profile' %}"
+            class="fanchor"
+            >profile
+          </a>
+
+          <a
+            href="{% url 'logout' %}"
+            class="fanchor"
+            >Logout
+          </a>
+        </div>
+      </div>
+
+      <div class="wallet-box">
+        <div class="total-balance">
+          <h3>Total Balance</h3>
+          <h3>${{wallet.balance}}</h3>
+         
+
+          <div id="Actions">
+            <button class="total-balance-button" type="button">Actions</button>
+          </div>
+          
+          <!-- dropdown -->
+          <div class="side-drawers" id="sideDrawers">
+            <span class="close-btns" id="closeDrawers">&times;</span>
+          
+            <!-- <a href="#" class="fanchor" data-symbol="OANDA:XAUUSD">Gold</a>
+            <a href="#" class="fanchor" data-symbol="BINANCE:BTCUSDT">Bitcoin</a>
+            <a href="#" class="fanchor" data-symbol="NASDAQ:TSLA">Tesla</a>
+          -->
+            <a href="#" class="chart-link" data-symbol="OANDA:XAUUSD">Gold</a>
+            <a href="#" class="chart-link" data-symbol="BINANCE:BTCUSDT">Bitcoin</a>
+            <a href="#" class="chart-link" data-symbol="NASDAQ:TSLA">Tesla</a>
+          </div>
+          
+          <!-- Chart -->
+          <div id="tradingview_chart"></div>
+          
+          
+
+
+
+           <!-- <div class="Analysis" id="chart">
+            
+            <div class="tradingview-widget-container">
+              <div id="tradingview_chart"></div>
+            </div>
+             -->
+             
+
+
+          </div>
+        </div>
+
+        <div class="active-investment">
+          <div class="active-investment-heading">
+            <h3>Active Investment</h3>
+          </div>
+          {% for inv in  investments %}
+         
+          <div class="stock">
+            <div>
+              <h2 style="font-style: italic; font-weight: lighter">{{inv.plan.name}}</h2>
+            </div>
+            <div>
+              <h2>
+                <span
+                  style="
+                    font-size: large;
+                    font-style: italic;
+                    font-weight: lighter;
+                  "
+                >
+                  <!-- | -->
+                </span>
+                {{inv.status}}
+              </h2>
+            </div>
+
+            <div class="stockp">
+              <h1>${{inv.amount}}</h1>
+            </div>
+          </div>
+
+          
+          {% endfor %}
+
+         
+
+          <div class="new-investment">
+            <h3><a href="{% url 'buyAsset' plan.id %}"> + New investment</a> </h3>
+          </div>
+        </div>
+      </div>
+      <div class="CONTROL">
+        <div class="recent-history">
+          <!-- <div >
+            <h3>Your Wallet Address</h3>
+            <p>{{wallet.wallet_address}}eehdfhjghfdfdsfghjhfdssdf</p>
+         </div> -->
+
+          <div>
+          <div class="recent-transaction">
+            <h3>Recent transactions</h3>
+            <button class="button-recent"><a href="{% url 'transaction' %}">> View All ></a></button>
+          </div>
+
+          <table>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Description</th>
+            </tr>
+
+            {% for t in transactions %}
+            <tr>
+              <td>{{t.transaction_type}} </td>
+              <td >${{t.amount}} </td>
+              <td>{{t.status}} </td>
+              <td>{{t.date}} </td>
+              <td>{{t.description}} </td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+
+        <div class="control-ur">
+          <h3>START INVESTING TODAY</h3>
+          <p>control all your finance with a finger</p>
+        </div>
+      </div>
+
+      <footer>
+        <div class="inside-footers">
+          <div class="icon"><a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i><span>dashboard</span></a></div>
+          <div class="icon"><a href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i><span>deposit</span> </a></div>
+          <div class="icon"><a href=""><i class="fa-solid fa-gift"></i><span>reward</span></a></div>
+          <div class="icon"><a href="{% url 'withdraw' %}"> <i class="fa-solid fa-arrow-up"></i><span>withdraw</span></a></div>
+          <div class="icon"><a href="{% url 'transaction' %}"><i class="fa-solid fa-list"></i><span>Transaction</span></a></div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const sideDrawer = document.getElementById("sideDrawer");
+      const closeDrawer = document.getElementById("closeDrawer");
+
+      hamburger.addEventListener("click", () => {
+        sideDrawer.style.left = "0";
+      });
+
+      closeDrawer.addEventListener("click", () => {
+        sideDrawer.style.left = "-100%";
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!sideDrawer.contains(e.target) && !hamburger.contains(e.target)) {
+          sideDrawer.style.left = "-100%";
+        }
+      });
+
+
+     
+
+    </script>
+
+
+
+          <script>
+
+              
+              document.addEventListener("DOMContentLoaded", () => {
+                
+              const Actions = document.getElementById("Actions");
+              const sideDrawers = document.getElementById("sideDrawers");
+              const closeDrawers = document.getElementById("closeDrawers");
+              const links = document.querySelectorAll(".chart-link");
+            
+              // 🔥 OPEN DRAWER
+              Actions.addEventListener("click", (e) => {
+                e.stopPropagation();
+                sideDrawers.style.left = "0";
+              });
+            
+              // 🔥 CLOSE BUTTON
+              closeDrawers.addEventListener("click", () => {
+                sideDrawers.style.left = "-100%";
+              });
+            
+              // 🔥 CLICK OUTSIDE CLOSE
+              document.addEventListener("click", () => {
+                sideDrawers.style.left = "-100%";
+              });
+            
+              // 🔥 PREVENT CLOSE WHEN CLICK INSIDE
+              sideDrawers.addEventListener("click", (e) => {
+                e.stopPropagation();
+              });
+
+         
+
+
+      
+         
+
+              // 🔥 LOAD DEFAULT CHART (Tesla)
+              loadChart("NASDAQ:TSLA");
+              
+              // 🔥 HANDLE DROPDOWN SELECTION
+              links.forEach(link => {
+                link.addEventListener("click", function(e) {
+                  e.preventDefault();
+                  
+                  const symbol = this.getAttribute("data-symbol");
+                  
+                  // reload chart
+                  loadChart(symbol);
+                  
+                  // close drawer
+                  sideDrawers.style.left = "-100%";
+                });
+              });
+              
+            });
+            </script>
+            <script>
+             
+
+            // 🔥 FUNCTION TO LOAD CHART
+            function loadChart(symbol) {
+              
+              document.getElementById("tradingview_chart").innerHTML = "";
+              
+              new TradingView.widget({
+                "container_id": "tradingview_chart",
+                "width": "100%",
+                "height": 400,
+                "symbol": symbol,
+                "interval": "D",
+                "theme": "dark",
+                "style": "1",
+                "locale": "en",
+                "toolbar_bg": "#0d1117",
+                "enable_publishing": false,
+                "allow_symbol_change": false
+              });
+            }
+            </script>
+             
+             
+            
+           
+
+
+  </body>
+</html>

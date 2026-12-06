@@ -1,0 +1,242 @@
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>registration page</title>
+    {% load static %}
+    
+    <link rel="stylesheet" href="{% static 'register.css' %}"> 
+    
+    
+    
+</head>
+
+<body>
+    
+    <div class="container">
+        <div class="clblue"> <div><span>
+            A Simple Way to Suceed. </span> </div>
+        <div class="clblue2">
+
+        </div>
+     </div>
+        <nav class='firstnav'>
+           
+            <img style="box-shadow: hsla(0, 0%, 96%, 0.733); margin-left: 8%; width: 180px;" class="undefsession2" src="{% static 'images/.png' %}"/>
+            <h1 style="color: white;">DEMO POINT </h1>
+            <p style="font-size: larger;color: white;">STRATEGY</p>
+          
+            <!-- Hamburger Toggle Button -->
+            <div class="hamburger" id="hamburger">&#9776;</div>
+
+            <div class="side-drawer" id="sideDrawer">
+                <span class="close-btn" id="closeDrawer">&times;</span>
+                <a  href="https://" class="fanchor">Home</a>
+                <a href="https:// " class="fanchor"> About  </a>
+                <a  href="https://" class="fanchor" >Privacy </a>
+
+
+               
+            </div>
+           
+
+            
+                <!-- <div class="fn1"><p style="font-size: 13px; color: white;"> Grow Your Wealth<br/>
+                    Smartly 
+                </p></div>   -->
+                
+                <div class="homes1"> 
+                    <a  href="https://" class="fanchor">Home</a>
+
+                </div>
+                <div class="homes2"> 
+                    <a href="https://" class="fanchor"> About  </a>
+
+                </div>
+                <div class="homes3">
+                     <a  href="https:///" class="fanchor" >Privacy </a>
+
+
+                </div>
+                <div class="homes4">
+                     <a  href="https://" class="fanchor" > Terms</a>
+
+
+                </div>
+              
+                 <div class="dropdown">
+                   
+
+                 </div>
+
+
+                
+
+        </nav> 
+            <small>
+                {% for msg in messages %}
+                    <p>{{ msg }}</p>
+                {% endfor %}
+
+            </small>
+            
+
+
+            <div class='seconddiv'>
+                <div class="clblue3">
+
+                </div>
+               
+             <div class='Formcontainer'>
+                
+                <h2 class='correction'>kindly fill the forms below correctly</h2>
+                <div class='fillform'>
+                    
+                    <form method="post"  class="mainform" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                                <fieldset class='firstfieldset'>
+<legend> <h3>personal details </h3></legend>
+<label for =" fname" class="redesign" > Firstname:</label>
+<input type='text' id='id_Firstname' name="first_name"required="" maxlength="500"/> <br/>
+
+<label for =" Secondname" class="redesign" > Second Name:</label>
+<input type='text' id='id_Firstname' name="second_name"required="" maxlength="500"/> <br/>
+
+<label for =" lastname"class="redesign">Lastname:</label>
+<input type='text' id='id_Lastname' name="last_name"required="" maxlength="500"/> <br/>
+
+<label for =" phonenumber"class="redesign">Phone Number:</label>
+<input type='number' id='id_PhoneNumber' name="phone_number"required="" maxlength="500"/> <br/>
+
+ <label for =" Mothers_name "class="redesign"> Mothers_name:</label>
+<input type='text' id='id_MiddleName' name="mothers_name"required="" maxlength="500"/> <br/>
+
+<label for =" city "class="redesign"> City:</label>
+<input type='text' id='id_RecentAddress' name="city"required="" maxlength="500"/> <br/>
+
+ <label for =" state "class="redesign"> State:</label>
+<input type='text' id='id_PreviousAddress' name="state"required="" maxlength="500"/> <br/>
+
+<label for =" country"class="redesign"> Country:</label>
+<input type='text' id='id_AnnualIncome' name="country"required="" maxlength="500"/> <br/>
+
+<label for =" mothers_maiden_name"class="redesign"> Mother's Maiden Name:</label>
+ <input type='text' id='id_AverageIncome' name="mothers_maiden_name"required="" maxlength="500"/> <br/>
+
+ <label for =" DOB"class="redesign"> DATE OF BIRTH:</label>
+<input type='date' id='id_DATEOFBIRTH' name="date_of_birth"required="" maxlength="500"/> <br/>
+
+<label for =" Email"class="redesign"> Email:</label>
+ <input type='email' id='id_SOCIALSECURITY' name="email"required="" maxlength="500"/> <br/>
+
+<label for ="Password"class="redesign"> Password:</label>
+<input type='text' id='id_LastEmployer' name="password" placeholder="set password" required="" maxlength="500"/> <br/>
+
+<label for =" re-enter password"class="redesign" > Re enter password:</label>
+<input type='text' id='id_JobRole' name="job_role_pass" required="" maxlength="500"/> <br/>
+                                                
+
+        <!-- <input type="submit" value="Submit Data"> -->
+</fieldset>
+                        <!-- </form> -->
+                </div>
+            
+             </div>
+
+        </div> 
+
+        <div  class='thirddiv'>
+            
+                         <input style="color: green; background-color: white;" type="submit"  value="Create Account"/>
+                        
+
+                </form>
+
+
+
+                
+
+
+            </div>
+
+                
+            </div>
+
+        
+        </div> 
+
+         <div class='fourthdiv'> 
+
+            <h1 style="color: #012E6D;"></h1><br/>
+
+
+
+<h1 style="color: #012E6D;">
+</h1>
+
+
+
+<h1 style="color: #012E6D;">
+
+                
+
+
+            
+        </div>  
+
+
+
+        
+
+
+    
+        <div class="footer" style="color: white;">
+            <div class="fhr"> </div>
+
+            <div class="undefsession1">  <img class="undefsession" src="{% static 'images/.png' %}"/>
+            <h3 style="font-size: 15px;">DEMO Point Strategy
+                 </h3><br>
+
+                 </div>
+                
+                <hr class="lasthr"/>
+
+                <div class="llastdiv" > 
+                    <div><a style="color: white;" href="https://\" class="fanchor"> Privacy policy</a> <span class="design"> |</span> </div>
+                    <div> <a style="color: white;" href="https://\" class="fanchor">About</a><span class="design"> |</span> </div>
+
+                    <div><a style="color: white;" href="https://" class="fanchor">Terms </a></div>
+        
+            </div>
+    
+
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+    
+        hamburger.addEventListener('click', () => {
+            sideDrawer.style.left = '0';
+        });
+    
+        closeDrawer.addEventListener('click', () => {
+            sideDrawer.style.left = '-100%';
+        });
+    
+        document.addEventListener('click', (e) => {
+            if (!sideDrawer.contains(e.target) && !hamburger.contains(e.target)) {
+                sideDrawer.style.left = '-100%';
+            }
+        });
+    </script>
+    
+
+
+</body>
+</html>

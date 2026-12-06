@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Deposit</title>
+{%load static %}
+<link rel="stylesheet" href="{% static 'deposit.css' %}">
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="deposit-container">
+
+<h2>Deposit Funds</h2>
+
+<!-- WALLET ADDRESS -->
+
+<div style="color: rgba(0, 0, 0, 0.699); font-size: 25px;" class="wallet-box">
+
+<h3 style="margin-top:4rem ;">Your Wallet Address</h3>
+<p>____________________________________</p>
+
+
+<p style="color: green;">{{ wallet.wallet_address }}</p>
+<p>|____________________________________|</p>
+
+
+<h3 style="margin-top:4rem ;">Send funds to this address and submit the receipt below for confirmation</h3>
+
+</div>
+
+
+<!-- FORM -->
+
+<form  method="POST" enctype="multipart/form-data" >
+
+{% csrf_token %}
+
+<input style="font-size: 32px; height: 4rem;" type="number" name="amount" placeholder="Enter Amount ($)" required>
+
+<input style="font-size: 32px; height: 4rem; color: black;" type="file" name="proof">
+
+<button style="height: 5rem; width: 18%; font-size: 25px;" type="submit">Submit Deposit</button>
+
+</form>
+
+<footer>
+    <div style="font-size: 25px;" class="inside-footers">
+      <div class="icon"><a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i><br>dashboard</a></div>
+      <div class="icon"><a href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i><br> deposit</a></div>
+      <div class="icon"><a href=""><i class="fa-solid fa-gift"></i><br>reward</a></div>
+      <div class="icon"><a href="{% url 'withdraw' %}"> <i class="fa-solid fa-arrow-up"></i><br>withdraw</a></div>
+      <div class="icon"><a href="{% url 'transaction' %}"><i class="fa-solid fa-list"></i><br>transactions</a></div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

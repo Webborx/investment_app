@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Withdraw</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'withdraw.css' %}">
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="withdraw-container">
+
+<h2>Withdraw Funds</h2>
+
+<!-- BALANCE -->
+
+<div class="balance-box">
+
+<h3>Available Balance</h3>
+<h1>${{wallet.balance}}</h1>
+
+</div>
+
+<!-- FORM -->
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="number" name="amount" placeholder="Enter Amount ($)" required>
+<input type="text" name="address" placeholder="Enter Wallet Address" required>
+
+<button style="font-size: 35px;" type="submit">Request Withdrawal</button>
+
+</form>
+
+{% if error %}
+<p class="error">{{error}}</p>
+{% endif %}
+
+
+
+<footer>
+    <div style="font-size: 25px;"  class="inside-footers">
+      <div class="icon"><a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i><br>dashboard</a></div>
+      <div class="icon"><a href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i><br> deposit</a></div>
+      <div class="icon"><a href=""><i class="fa-solid fa-gift"></i><br>reward</a></div>
+      <div class="icon"><a href="{% url 'withdraw' %}"> <i class="fa-solid fa-arrow-up"></i><br>withdraw</a></div>
+      <div class="icon"><a href="{% url 'transaction' %}"><i class="fa-solid fa-list"></i><br>transactions</a></div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

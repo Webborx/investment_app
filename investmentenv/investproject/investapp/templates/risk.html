@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'investment.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <nav><a style="position: absolute; left: 15%;" href="{% url 'investpage' %}">Home</a>
+        <a style="position: absolute; left: 31%;" href="{% url 'About' %}">About</a>
+        <a style="position: absolute; right: 34%;" href="{% url 'register' %}">Sign Up</a>
+        <a style="position: absolute; right: 15%;" href="{% url 'login' %}">Login</a>
+    </nav>
+
+    <!-- <section class="hero">
+
+   
+        <div class="hero-overlay">
+    
+   
+    
+
+        </div>
+    -->
+    
+            
+    
+    </section>
+
+    <img style="box-shadow: hsla(0, 0%, 96%, 0.733); margin-left: 8%; width: 180px;" 
+    class="undefsession2" src="{% static 'images/centradeNAME.PNG' %}"/>
+    
+   <h1 style="padding: 40px;">Risk</h1> 
+    <p style="padding: 40px;">  Risk Disclosure: Trading in financial instruments and/or cryptocurrencies involves
+        high risks including the risk of losing some,
+         or all, of your investment amount, and may not 
+         be suitable for all investors. Prices of cryptocurrencies are 
+         extremely volatile and may be affected by external factors 
+         such as financial, regulatory or political events.
+          Trading on margin increases the financial risks.
+   Before deciding to trade in financial instrument or 
+   cryptocurrencies you should be fully informed of the
+    risks and costs associated with trading the financial markets, 
+    carefully consider your investment objectives, level of experience,
+     and risk appetite, and seek professional advice where needed.
+   Fusion Media would like to remind you that the data contained in this
+    website is not necessarily real-time nor accurate. The data and prices 
+    on the website are not necessarily provided by any market or exchange,
+     but may be provided by market makers, and so prices may not be accurate
+      and may differ from the actual price at any given market, meaning
+       prices are indicative and not appropriate for trading purposes.
+        Fusion Media and any provider of the data contained in this 
+        website will not accept liability for any loss or damage as a 
+        result of your trading, or your reliance on the information 
+        contained within this website.
+   It is prohibited to use, store, reproduce, display, modify, transmit 
+   or distribute the data contained in this website without the explicit 
+   prior written permission of Fusion Media and/or the data provider.
+    All intellectual property rights are reserved by the providers
+     and/or the exchange providing the data contained in this website.
+   Fusion Media may be compensated by the advertisers that appear on the
+    website, based on your interaction with the advertisements or advertisers
+       
+    
+    <!-- CTA -->
+    
+    <section class="cta">
+       
+    <h2>Start Investing Today</h2>
+    <p>Join thousands of smart investors and secure your future.</p>
+    
+    <button class="primary-btn">Sign Up Now</button>
+    <div>
+    <h1 style="color: rgba(202, 202, 55, 0.863); margin-top: 20px;">50k+</h1>
+    <P>Happy User</P>
+    <h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;">4.9</h1>
+    <P>Average Rating</P>
+    <h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;" >1M+</h1>
+    <P>TOOLS USED DAILY</P>
+    </div>
+    
+    </section>
+    
+    <footer>
+        <a href="{% url 'risk' %}"> <p>Risk</p></a>
+        <p>|</p>
+         <a href="{%url 'privacy'%}"><p>Privacy </p></a>
+         <p>|</p>
+        
+         
+         <p style="position: absolute;right:0;">©2026 - All Rights Reserved.</p>
+         
+         </footer>
+   
+    
+    
+    
+    
+</body>
+</html>
+
+
+

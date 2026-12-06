@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>new-investment</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'buyAsset.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+
+  <body>
+    <div class="container">
+          
+                <table style="width: 100%;">
+                      <tr>
+                         <th>TYPE</th>
+                         <th>AMOUNT</th>
+                         <th>STATUS</th>
+                         <th>DATE</th>
+                         <th>DESCRIPTION</th>
+                        
+                      </tr>
+                    {% for t in transactions %}
+                      <tr>
+                        <td>{{t.transaction_type}} </td>
+                        <td>${{t.amount}} </td>
+                        <td>{{t.status}} </td>
+                        <td>{{t.date}} </td>
+                        <td>{{t.description}} </td>
+                      </tr>
+                  {% endfor %}
+              </table>
+
+
+
+             
+              </div>
+
+        </div>
+
+
+        <footer>
+          <div class="inside-footers">
+            <div class="icon"><a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i><br>dashboard</a></div>
+            <div class="icon"><a href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i><br> deposit</a></div>
+            <div class="icon"><a href=""><i class="fa-solid fa-gift"></i><br>reward</a></div>
+            <div class="icon"><a href="{% url 'withdraw' %}"> <i class="fa-solid fa-arrow-up"></i><br>withdraw</a></div>
+            <div class="icon"><a href=""><i class="fa-solid fa-list"></i><br>transactions</a></div>
+          </div>
+        </footer>
+      </div>
+
+    </div>
+
+
+    <script>
+      setTimeout(() => {
+  const alerts = document.querySelectorAll(".alert");
+  alerts.forEach(alert => {
+    alert.style.display = "none";
+  });
+}, 3000);
+
+
+
+
+// spinner
+const form = document.getElementById("investForm");
+const btn = document.getElementById("investBtn");
+const spinner = document.getElementById("spinner");
+const btnText = document.getElementById("btnText");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    // 🔥 SHOW SPINNER
+    btn.disabled = true;
+    spinner.style.display = "inline-block";
+    btnText.innerText = "Processing...";
+
+    fetch(window.location.href.replace("buyAsset", "invest"), {
+        method: "POST",
+        body: formData,
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.success) {
+
+            document.getElementById("balance").innerText = data.new_balance;
+
+            alert(data.message);
+
+            form.reset();
+
+        } else {
+            alert(data.error);
+        }
+
+    })
+    .catch(error => console.log(error))
+
+    .finally(() => {
+        // 🔥 HIDE SPINNER
+        btn.disabled = false;
+        spinner.style.display = "none";
+        btnText.innerText = "Invest";
+    });
+});
+    </script>
+   
+  </body>
+</html>

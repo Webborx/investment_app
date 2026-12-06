@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Invest</title>
+{% load static %}
+<!-- <link rel="stylesheet" href="investment.css"> -->
+<link rel="stylesheet" href="{% static 'investment.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+
+
+<section class="hero">
+
+   
+    <div class="hero-overlay">
+
+<!-- <h1>CENTRADE</h1> -->
+<img style="box-shadow: hsla(0, 0%, 96%, 0.733); margin-left: 8%; width: 180px;" 
+class="undefsession2" style="color: #306851;" src="{% static 'images/tripple.png' %} "/>
+<h2 style="color: white;">DEMO POINT</h2>
+<P style="font-size: larger;">STRATEGY</P>
+
+
+<nav><a style="position: absolute; left: 15%;" href="https://">Home</a>
+    <a style="position: absolute; left: 31%;" href="https://">About</a>
+    <a style="position: absolute; right: 34%;" href="{% url 'register' %}">Sign Up</a>
+    <a style="position: absolute; right: 15%;" href="{% url 'login' %}">Login</a>
+</nav>
+
+        <h1 style="font-style: italic; font-size:4rem; ">The Future Of Finance Is Onchain</h1>
+        <!-- <h1 style="font-style: italic;">Grow Your Wealth Smartly</h1> -->
+        <p style="font-style: italic;">Triple Point Strategy is a crypto research firm<br>
+             and investment manager. We develop DeFi-native <br>
+             strategies focused on income generation and capital <br>
+             appreciation.  </p>
+            <!-- <P style="font-style: italic;">All your investment in One</P> -->
+
+        <div class="hero-buttons">
+            <button class="primary-btn">Get Started</button>
+            <button class="secondary-btn">Learn More</button>
+        </div>
+
+        <div class="investment-cards">
+
+            <!-- <div class="card">
+                <h3>Cryptocurrency,<br>Stock Market,<br>Real Estate</h3>
+                <p>more than 30% Return / Year .<br>All in one click</p>
+                <button><a style="color: white;" href="{% url 'login' %}" > Invest Now</a> </button>
+            </div> -->
+
+
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- DASHBOARD PREVIEW -->
+
+<section class="dashboard-preview">
+
+    <!-- <h2>Your Investment Dashboard</h2> -->
+
+    
+       
+
+   
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="how-it-works">
+
+<h2>How It Works</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>1</h3>
+<i class="fa-solid fa-wallet" style="color: #2ecc71;"></i>
+<p>Create an Account</p>
+</div>
+
+<div class="step">
+<h3>2</h3>
+<i class="fa-solid fa-circle-dollar-to-slot" style="color: #2ecc71;"></i>
+<p>Fund Your Wallet</p>
+</div>
+
+<div class="step">
+<h3>3</h3>
+<i class="fa-solid fa-chart-area "style="color: #2ecc71;"></i>
+<p>Choose a Plan</p>
+</div>
+
+<div class="step">
+<h3>4</h3>
+<i class="fa-solid fa-sack-dollar" style="color: #2ecc71;"></i>
+<p>Earn Returns</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+<h2>What Our Beneficiaries Say</h2>
+<p>Reviews from some of our satisfied customers </p>
+
+<div class="testimonial-container">
+
+<div class="testimonial">
+<p style="font-style: italic;">"Great returns and excellent support,
+    i'm definitely looking forward to buying more shares  again ."</p>
+<h4 style="font-style: italic;">— John D.</h4>
+<h4 style="font-style: italic;">— Michael T.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-regular fa-star"></i>
+</div>
+
+<div class="testimonial">
+<p style="font-style: italic;">" Highly recommend to
+    anyone looking for reliable web tools."</p>
+<h4 style="font-style: italic;">— Samantha W.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+
+</div>
+
+<div class="testimonial">
+<p style="font-style: italic;">"Game Changer! The text formatter and case converter
+    have streamlined my content creation process significantly.
+    everything works seamlessly across devices.
+    "</p>
+
+<h4 style="font-style: italic;">— SGT Richard Hayek.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-regular fa-star"></i>
+</div>
+
+
+
+
+<div class="testimonial">
+<p style="font-style: italic;">"Professional  grade tools that actually work as advertised.
+    the hash generator have become essential parts of my daily toolkit"</p>
+<h4 style="font-style: italic;">— Aisha K.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+
+</div >
+
+
+<div class="testimonial">
+<p style="font-style: italic;">"I've tried dozen of online tools, but this collection stands out.
+    fast, reliable, and beautifully designed."</p>
+<h4 style="font-style: italic;">— David Rodriguez.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+
+</div>
+
+<div class="testimonial">
+<p style="font-style: italic;">"A friend of mine introduce me to this.
+    even thou her shares are worth more than mine,
+    i still make a good amount of cash and some of my shares are growing faster
+    than i expected"</p>
+<h4 style="font-style: italic;">— Sarah Jack.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+
+</div>
+
+<div class="testimonial">
+<p style="font-style: italic;">" I honestly wish i had investment More
+    when i first had the chance. that's sad,i still earn upto $150,000 
+    when my shares were eventually backdated, all thanks to this incredible organisation.
+    "</p>
+<h4 style="font-style: italic;">— Ronald Chen.</h4>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+<i class="fa-solid fa-star" style="color: gold;"></i>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+   <div>  <h1><img style="width: 6rem;" margin-buttom="1rem"class="undefsession" src="{% static 'images/tripple.png' %}"/> 
+   Tripple Point Strategy</h1>       </div>
+   
+
+<!-- <h2>Start Investing Today</h2> -->
+<p>Join thousands of smart investors and secure your future.</p>
+
+<button class="primary-btn">Sign Up Now</button>
+<div>
+<h1 style="color: rgba(202, 202, 55, 0.863); margin-top: 20px;">50k+</h1>
+<P>Happy User</P>
+<h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;">4.9</h1>
+<P>Average Rating</P>
+<h1 style="color: rgba(202, 202, 55, 0.863);margin-top: 20px;" >1M+</h1>
+<P>TOOLS USED DAILY</P>
+</div>
+
+</section>
+
+<footer>
+   <a style="color: white;" href="https://"> <p>Term</p></a>
+   <p>|</p>
+    <a style="color:white;" href="https://"><p>Privacy </p></a>
+    <p>|</p>
+   
+    
+    <p style="position: absolute;right:0;">©2026 All rights reserved.</p>
+    
+    </footer>
+
+</body>
+</html>
+
+
